@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级数据可视化 - matplotlib练习展示</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="app-container">
+        <!-- 顶部标题区域 -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="main-title">个人数据可视化平台</h1>
+
+                </div>
+
+                <!-- 主题控制 -->
+                <div class="theme-controls">
+                    <button class="theme-btn theme-icon-btn" data-theme="light" style="background: linear-gradient(135deg, #ffffff, #f3f4f6); color: #333;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                    <button class="theme-btn theme-icon-btn" data-theme="dark" style="background: linear-gradient(135deg, #1f2937, #111827); color: #f9fafb;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="app-main">
+            <div class="main-content">
+                <div class="content-layout">
+                    <!-- 左侧图表展示区域 -->
+                    <div class="charts-section">
+                        <div class="charts-grid" id="charts-grid">
+                            <!-- 等高线图 -->
+                            <div class="chart-item" data-chart="contour">
+                                <div class="chart-title">📈 等高线图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="contour"></div>
+                                </div>
+                            </div>
+
+                            <!-- 流线图 -->
+                            <div class="chart-item" data-chart="stream">
+                                <div class="chart-title">🌀 流线图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="stream"></div>
+                                </div>
+                            </div>
+
+                            <!-- 棉棒图 -->
+                            <div class="chart-item" data-chart="stem">
+                                <div class="chart-title">📊 棉棒图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="stem"></div>
+                                </div>
+                            </div>
+
+                            <!-- 哑铃图 -->
+                            <div class="chart-item" data-chart="dumbbell">
+                                <div class="chart-title">🔄 哑铃图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="dumbbell"></div>
+                                </div>
+                            </div>
+
+                            <!-- 甘特图 -->
+                            <div class="chart-item" data-chart="gantt">
+                                <div class="chart-title">📅 甘特图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="gantt"></div>
+                                </div>
+                            </div>
+
+                            <!-- 人口金字塔 -->
+                            <div class="chart-item" data-chart="population">
+                                <div class="chart-title">👥 人口金字塔</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="population"></div>
+                                </div>
+                            </div>
+
+                            <!-- 漏斗图 -->
+                            <div class="chart-item" data-chart="funnel">
+                                <div class="chart-title">🔽 漏斗图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="funnel"></div>
+                                </div>
+                            </div>
+
+                            <!-- 桑基图 -->
+                            <div class="chart-item" data-chart="sankey">
+                                <div class="chart-title">🔗 桑基图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="sankey"></div>
+                                </div>
+                            </div>
+
+                            <!-- 树状图 -->
+                            <div class="chart-item" data-chart="dendrogram">
+                                <div class="chart-title">🌳 树状图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="dendrogram"></div>
+                                </div>
+                            </div>
+
+                            <!-- 华夫饼图 -->
+                            <div class="chart-item" data-chart="waffle">
+                                <div class="chart-title">🧇 华夫饼图</div>
+                                <div class="chart-container">
+                                    <div class="plotly-chart-wrapper" data-chart="waffle"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧操作面板 -->
+                    <aside class="sidebar">
+                        <div class="sidebar-content">
+                            <!-- 主题选择 -->
+                            <div class="control-section">
+                                <h3 class="section-title">🎨 主题风格</h3>
+                                <div class="theme-options">
+                                    <button class="theme-option active" data-theme="light">现实风</button>
+                                    <button class="theme-option" data-theme="dark">科技风</button>
+                                    <button class="theme-option" data-theme="future">未来风</button>
+                                    <button class="theme-option" data-theme="ancient">古风</button>
+                                </div>
+                            </div>
+
+                            <!-- 图表菜单 -->
+                            <div class="control-section">
+                                <h3 class="section-title">📊 图表菜单</h3>
+                                <div class="chart-menu">
+                                    <button class="chart-menu-item" data-chart="all">📊 全部显示</button>
+                                    <button class="chart-menu-item" data-chart="contour">📈 等高线图</button>
+                                    <button class="chart-menu-item" data-chart="stream">🌀 流线图</button>
+                                    <button class="chart-menu-item" data-chart="stem">📊 棉棒图</button>
+                                    <button class="chart-menu-item" data-chart="dumbbell">🔄 哑铃图</button>
+                                    <button class="chart-menu-item" data-chart="gantt">📅 甘特图</button>
+                                    <button class="chart-menu-item" data-chart="population">👥 人口金字塔</button>
+                                    <button class="chart-menu-item" data-chart="funnel">🔽 漏斗图</button>
+                                    <button class="chart-menu-item" data-chart="sankey">🔗 桑基图</button>
+                                    <button class="chart-menu-item" data-chart="dendrogram">🌳 树状图</button>
+                                    <button class="chart-menu-item" data-chart="waffle">🧇 华夫饼图</button>
+                                </div>
+                            </div>
+
+                            <!-- 操作按钮 -->
+                            <div class="control-section">
+                                <h3 class="section-title">⚙️ 操作控制</h3>
+                                <div class="action-buttons">
+                                    <button class="action-btn" id="refresh-all">
+                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="23,4 23,10 17,10"/>
+                                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                        </svg>
+                                        刷新全部
+                                    </button>
+                                    <button class="action-btn" id="save-all">
+                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                            <polyline points="17,21 17,13 7,13 7,21"/>
+                                            <polyline points="7,3 7,8 15,8"/>
+                                        </svg>
+                                        保存全部
+                                    </button>
+                                    <button class="action-btn" id="fullscreen-mode">
+                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                                        </svg>
+                                        全屏模式
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
